@@ -17,7 +17,7 @@ spec:
         - name: harbor-demo-secret
       containers:
         - name: demo-nginx
-          image: 192.168.0.211/demo/demo-nginx:harbor
+          image: 192.168.0.211/demo/demo-nginx:v2
           imagePullPolicy: Always
           ports:
             - containerPort: 80

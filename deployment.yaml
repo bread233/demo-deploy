@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-nginx
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-nginx
+  template:
+    metadata:
+      labels:
+        app: demo-nginx
+    spec:
+      imagePullSecrets:
+        - name: harbor-demo-secret
+      containers:
+        - name: demo-nginx
+          image: 192.168.0.211/demo/demo-nginx:harbor
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
